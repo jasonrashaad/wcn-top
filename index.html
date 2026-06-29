@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WCN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal:    #216869;
+      --coral:   #e76f51;
+      --amber:   #f4a261;
+      --sage:    #49a078;
+      --bg:      #0a0a0a;
+      --surface: #111111;
+      --border:  #1c1c1c;
+      --text:    #f4f4f4;
+      --muted:   rgba(244,244,244,0.36);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Raleway', sans-serif;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-rows: 140px 1fr 80px;
+      height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--teal);
+      display: flex;
+      align-items: center;
+      padding: 0 80px;
+      gap: 24px;
+    }
+
+    .logo {
+      width: 80px;
+      height: 80px;
+      flex-shrink: 0;
+    }
+
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .header-spacer { flex: 1; }
+
+    .clock {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 300;
+      font-size: 100px;
+      line-height: 1;
+      letter-spacing: -3px;
+      color: var(--text);
+    }
+
+    .date {
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(244,244,244,0.48);
+      margin-top: 4px;
+      text-align: right;
+    }
+
+    .clock-block { text-align: right; }
+
+    /* ── TILES ── */
+    main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 52px;
+      padding: 56px 100px;
+    }
+
+    .tile {
+      flex: 1;
+      max-width: 660px;
+      height: 100%;
+      max-height: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      background: var(--surface);
+      border: 3px solid var(--border);
+      border-radius: 18px;
+      text-decoration: none;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.1s ease, transform 0.1s ease, box-shadow 0.1s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tile:focus,
+    .tile:hover {
+      border-color: var(--coral);
+      transform: translateY(-4px);
+      box-shadow: 0 0 0 1px rgba(231,111,81,0.25), 0 16px 48px rgba(0,0,0,0.6);
+    }
+
+    .tile-icon {
+      width: 136px;
+      height: 136px;
+    }
+
+    .tile-icon svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .tile-label {
+      font-size: 62px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1;
+    }
+
+    .tile-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── STATUS BAR ── */
+    footer {
+      background: #0d0d0d;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 80px;
+      gap: 48px;
+    }
+
+    .status-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #2a2a2a;
+      flex-shrink: 0;
+      transition: background 0.4s ease;
+    }
+
+    .dot.up    { background: var(--sage); }
+    .dot.down  { background: var(--coral); }
+    .dot.amber { background: var(--amber); }
+
+    .sk {
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: 14px;
+    }
+
+    .sv { color: var(--text); font-size: 16px; }
+
+    .spacer { flex: 1; }
+
+    .tagline {
+      font-size: 13px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(244,244,244,0.12);
+      font-family: 'Raleway', sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <img src="wcn-logo.svg" alt="!?">
+    </div>
+    <div class="header-spacer"></div>
+    <div class="clock-block">
+      <div class="clock" id="clock">——:——</div>
+      <div class="date" id="date">————————</div>
+    </div>
+  </header>
+
+  <!-- NAV TILES -->
+  <main>
+
+    <!-- Jellyfin / Media -->
+    <a class="tile" href="http://192.168.1.118:8096" tabindex="0" id="tile-media">
+      <div class="tile-icon">
+        <svg viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Screen -->
+          <rect x="6" y="14" width="76" height="52" rx="7" stroke="#e76f51" stroke-width="2.5"/>
+          <!-- Play triangle -->
+          <path d="M35 28 L62 44 L35 60 Z" fill="#e76f51"/>
+          <!-- Teal accent bar at top of screen -->
+          <rect x="6" y="14" width="76" height="7" rx="7" fill="#216869"/>
+          <!-- Stand -->
+          <rect x="36" y="66" width="16" height="6" rx="2" fill="#e76f51" opacity="0.4"/>
+          <rect x="28" y="72" width="32" height="2.5" rx="1.25" fill="#e76f51" opacity="0.3"/>
+        </svg>
+      </div>
+      <div class="tile-label">Media</div>
+      <div class="tile-sub">Jellyfin · wcn-workbench</div>
+    </a>
+
+    <!-- YouTube -->
+    <a class="tile" href="https://www.youtube.com" tabindex="0" id="tile-yt">
+      <div class="tile-icon">
+        <svg viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- YouTube play button -->
+          <rect x="4" y="20" width="80" height="48" rx="14" fill="#FF0000"/>
+          <path d="M37 30 L62 44 L37 58 Z" fill="white"/>
+        </svg>
+      </div>
+      <div class="tile-label">YouTube</div>
+      <div class="tile-sub">youtube.com</div>
+    </a>
+
+  </main>
+
+  <!-- STATUS BAR -->
+  <footer>
+    <div class="status-item">
+      <div class="dot amber" id="catalyst-dot"></div>
+      <span class="sk">Catalyst</span>
+      <span class="sv" id="catalyst-val">—</span>
+    </div>
+    <div class="status-item">
+      <div class="dot" id="model-dot"></div>
+      <span class="sk">Model</span>
+      <span class="sv" id="model-val">—</span>
+    </div>
+    <div class="spacer"></div>
+    <div class="tagline">Transformation · Iteration · Evolution</div>
+  </footer>
+
+</div>
+
+<script>
+  // ── Clock ──────────────────────────────────────────────
+  function tick() {
+    const now = new Date();
+    document.getElementById('clock').textContent =
+      now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+    document.getElementById('date').textContent =
+      now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // ── Catalyst status ────────────────────────────────────
+  // Runs with --disable-web-security (kiosk flag) so CORS is bypassed.
+  async function pollStatus() {
+    const catDot  = document.getElementById('catalyst-dot');
+    const catVal  = document.getElementById('catalyst-val');
+    const modDot  = document.getElementById('model-dot');
+    const modVal  = document.getElementById('model-val');
+
+    try {
+      const res = await fetch('http://192.168.1.99:8000/status', {
+        signal: AbortSignal.timeout(4000)
+      });
+      if (!res.ok) throw new Error();
+      const d = await res.json();
+
+      catDot.className = 'dot amber';
+      catVal.textContent = 'up';
+
+      // Handle whatever shape /status returns
+      const ollamaUp =
+        d.ollama === 'ok' ||
+        d.ollama_status === 'ok' ||
+        (d.ollama && typeof d.ollama === 'object' && d.ollama.status === 'ok');
+
+      const model =
+        d.model || d.active_model ||
+        (d.ollama && d.ollama.model) ||
+        null;
+
+      modDot.className = ollamaUp ? 'dot up' : 'dot down';
+      modVal.textContent = model || (ollamaUp ? 'ready' : 'cold');
+
+    } catch {
+      catDot.className = 'dot down';
+      catVal.textContent = 'down';
+      modDot.className = 'dot';
+      modVal.textContent = '—';
+    }
+  }
+
+  pollStatus();
+  setInterval(pollStatus, 30_000);
+
+  // ── Focus first tile so arrow-key nav works on load ───
+  document.getElementById('tile-media').focus();
+</script>
+
+</body>
+</html>

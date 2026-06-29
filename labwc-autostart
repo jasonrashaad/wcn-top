@@ -1,0 +1,25 @@
+#!/bin/bash
+
+# Force 1080p — Samsung TV defaults Pi to 4K (scale 1.0) which renders UI at 1/4 physical size
+wlr-randr --output HDMI-A-1 --mode 1920x1080@60Hz 2>/dev/null || true
+
+# Claim CEC playback logical address so TV forwards remote key events to the Pi
+timeout 3 cec-ctl -d /dev/cec0 --log-addr-type=playback 2>/dev/null || true
+
+sleep 1
+
+# Restart loop — Chromium returns to launcher after crash or exit (Jellyfin, YouTube, etc.)
+while true; do
+  chromium \
+    --kiosk \
+    --disable-web-security \
+    --user-data-dir=/tmp/chromium-kiosk \
+    --noerrdialogs \
+    --disable-infobars \
+    --disable-session-crashed-bubble \
+    --password-store=basic \
+    --homepage='file:///home/jasonrashaad/dev/wcn-top/index.html' \
+    --check-for-update-interval=31536000 \
+    'file:///home/jasonrashaad/dev/wcn-top/index.html'
+  sleep 2
+done

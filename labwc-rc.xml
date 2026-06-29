@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openbox_config xmlns="http://openbox.org/3.4/rc">
+  <keyboard>
+    <!-- Super+H: kill Chromium — while loop in autostart restarts it at launcher in 2s -->
+    <keybind key="Super-h">
+      <action name="Execute">
+        <command>pkill -f chromium</command>
+      </action>
+    </keybind>
+  </keyboard>
+</openbox_config>
